@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Warehouse extends Model
 {
@@ -12,9 +13,9 @@ class Warehouse extends Model
     {
         return $this->hasMany(Stock::class);
     }
-    public function puchases()
+    public function purchases()
     {
-        return $this->hasMany(Purchases::class);
+        return $this->hasMany(Purchase::class);
     
     }
     public function sales()
