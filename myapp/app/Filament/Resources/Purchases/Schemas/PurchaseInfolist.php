@@ -24,7 +24,6 @@ class PurchaseInfolist {
                             ->color(fn (string $state): string => match ($state) {
                                 'pending' => 'warning',
                                 'completed' => 'success',
-                                default => 'gray',
                             }),
                         TextEntry::make('supplier.name')
                             ->label('Supplier'),
