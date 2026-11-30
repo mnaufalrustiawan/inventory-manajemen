@@ -14,6 +14,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use App\Filament\Resources\Sales\Pages\ViewSale;
 
 class SaleResource extends Resource
 {
@@ -52,6 +53,7 @@ class SaleResource extends Resource
             'index' => ListSales::route('/'),
             'create' => CreateSale::route('/create'),
             'edit' => EditSale::route('/{record}/edit'),
+            'view' => ViewSale::route('/{record}'),
         ];
     }
 }
