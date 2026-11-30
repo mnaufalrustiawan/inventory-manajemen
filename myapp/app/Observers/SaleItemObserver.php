@@ -41,7 +41,7 @@ class SaleItemObserver
         if($quantityChange === 0){
             return;
         }
-        $warehouseId = $saleItem->scale->warehouse_id;
+        $warehouseId = $saleItem->sale->warehouse_id;
 
         $stock = Stock::firstOrNew([
             'product_id' => $saleItem->product_id,
