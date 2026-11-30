@@ -51,15 +51,15 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make()->label('Adjustments'),
                 NavigationGroup::make()->label('Reports'),
             ])
-            //LOGIN
-            ->login()
             // RESOURCES, PAGES, WIDGETS
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
+            //LOGIN
+            ->login()
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             //MIDDLEWARE
             ->middleware([
                 EncryptCookies::class,
