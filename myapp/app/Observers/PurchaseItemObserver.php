@@ -44,7 +44,7 @@ class PurchaseItemObserver
         if($quantityChange === 0) {
             return;
         }
-        $warehouseId = $purchaseItem->purchase->warehous_id;
+        $warehouseId = $purchaseItem->purchase->warehouse_id;
 
         $stock = Stock::firstOrNew([
             'product_id' => $purchaseItem->product_id,
