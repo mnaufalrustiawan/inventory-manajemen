@@ -26,4 +26,9 @@ class EditPurchase extends EditRecord
     {
         return 'Product updated';
     }
+
+    protected function afterSave(): void
+    {
+        $this->record->syncPayments();
+    }
 }

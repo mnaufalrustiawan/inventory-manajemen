@@ -18,4 +18,9 @@ class CreatePurchase extends CreateRecord
     {
         return 'Product created';
     }
+
+    protected function afterCreated(): void
+    {
+        $this->record->syncPayments();
+    }
 }

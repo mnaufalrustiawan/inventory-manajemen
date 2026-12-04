@@ -54,13 +54,17 @@ class PurchaseForm
                             ->numeric()
                             ->prefix('Rp. ')
                             ->default('0')
-                            ->required(),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('calculated automatically from payments'),
                         TextInput::make('due_amount')
                             ->label('Due Amount')
                             ->numeric()
                             ->prefix('Rp. ')
                             ->default('0')
-                            ->required(),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('calculated automatically from payments'),
                         Select::make('status')
                             ->label('Status')
                             ->options([
@@ -68,7 +72,9 @@ class PurchaseForm
                                 'completed' => 'Completed',
                             ])
                             ->default('pending')
-                            ->required(),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('calculated automatically when the purchase is fully paid'),
                     ])
                     ->columns(2),
                 Section::make('Purchase Item')
