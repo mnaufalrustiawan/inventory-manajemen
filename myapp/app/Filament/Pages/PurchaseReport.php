@@ -69,11 +69,10 @@ class PurchaseReport extends Page implements HasTable
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
-                    ->color([
+                    ->color(fn (?string $state): string => match ($state) {
                         'pending' => 'warning',
                         'completed' => 'success',
-                        
-                    ]),
+                    }),
             ])
             ->filters([
                 SelectFilter::make('supplier_id')

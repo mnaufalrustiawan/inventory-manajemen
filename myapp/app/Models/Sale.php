@@ -29,4 +29,21 @@ class Sale extends Model
     {
         return $this->hasMany(SaleItem::class);
     }
+
+    public function payments()
+    {
+        return $this->hasMany(SalePayment::class);
+    }
+
+    public function syncPayments(): void
+    {
+        $paid = (float) $this->payments()->sum('amount');
+        $due = max((float) $this->total_amount - $paid, 0);
+
+        $this->update([
+            'paid_amount' => $paid,
+            'due_amount' => $due,
+            'status' => ($paid > 0 && $due <= 0) ? 'completed' : 'pending',
+        ]);
+    }
 }

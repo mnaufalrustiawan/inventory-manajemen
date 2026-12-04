@@ -64,8 +64,9 @@ class SaleReport extends Page implements HasTable
                 TextColumn::make('due_amount')
                     ->label('Due Amount')
                     ->money('IDR')
-                    ->color(fn ($record) => $state > 0 ? 'danger' : 'success')
+                    ->color(fn ($state) => $state > 0 ? 'danger' : 'success')
                     ->sortable(),
+
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()

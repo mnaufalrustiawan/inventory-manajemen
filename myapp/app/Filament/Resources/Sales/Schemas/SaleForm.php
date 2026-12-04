@@ -55,13 +55,17 @@ class SaleForm
                             ->numeric()
                             ->prefix('IDR')
                             ->default('0')
-                            ->required(),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('Calculated automatically from payments'),
                         TextInput::make('due_amount')
                             ->label('Due Amount')
                             ->numeric()
                             ->prefix('IDR')
                             ->default('0')
-                            ->required(),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('Calculated automatically from payments'),
                         Select::make('status')
                             ->label('Status')
                             ->options([
@@ -69,7 +73,9 @@ class SaleForm
                                 'completed' => 'Completed',
                             ])
                             ->default('pending')
-                            ->required(),
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->helperText('Updates automatically when the sale is fully paid'),
                     ])
                     ->columns(2),
                 Section::make('Sale Item')

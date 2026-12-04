@@ -44,8 +44,8 @@
                 @endphp
                 <tr>
                     <td>{{ $row->product_name }}</td>
-                    <td>{{ $row_product_sku }}</td>
-                    <td>{{ $row->units_sold }}</td>
+                    <td>{{ $row->product_sku ?? $row->sku ?? '-' }}</td>
+                    <td>{{ $row->unit_sold ?? $row->unit_sold ?? $row->total_qty ?? $row->qty_sold ?? 0 }}</td>
                     <td>{{ number_format($row->revenue, 2) }}</td>
                     <td>{{ number_format($row->cost, 2) }}</td>
                     <td class="{{ $row->profit >= 0 ? 'gain' : 'loss' }}">{{ number_format($row->profit, 2) }}</td>
@@ -54,12 +54,11 @@
             @endforeach
             <tr class="total-row">
                 <td colspan="2">Grand Total</td>
-                <td>{{ $rows->sum('units_sold') }}</td>
+                <td>{{ $rows->sum(fn ($r) => $r->unit_sold ?? $r->unit_sold ?? $r->total_qty ?? $r->qty_sold ?? 0) }}</td>
                 <td>{{ number_format($totalRevenue, 2) }}</td>
                 <td>{{ number_format($totalCost, 2) }}</td>
                 <td>{{ number_format($totalProfit, 2) }}</td>
                 <td>{{ $overallMargin }}%</td>
-
             </tr>
         </tbody>
     </table>

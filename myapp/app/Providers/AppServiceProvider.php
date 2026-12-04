@@ -10,6 +10,8 @@ use App\Models\StockAdjustment;
 use App\Observers\StockAdjustmentObserver;
 use App\Models\PurchasePayment;
 use App\Observers\PurchasePaymentObserver;
+use App\Models\SalePayment;
+use App\Observers\SalePaymentObserver;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -31,5 +33,6 @@ class AppServiceProvider extends ServiceProvider
         SaleItem::observe(SaleItemObserver::class);
         StockAdjustment::observe(StockAdjustmentObserver::class);
         PurchasePayment::observe(PurchasePaymentObserver::class);
+        SalePayment::observe(SalePaymentObserver::class);
     }
 }

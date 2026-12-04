@@ -53,9 +53,9 @@ class ProfitLossReport extends Page implements HasTable
                     ->label('SKU')
                     ->badge()
                     ->color('gray'),
-                TextColumn::make('units_sold')
-                    ->label('Units Sold')
-                    ->sortable(query: $this->aliasSort('units_sold')),
+                TextColumn::make('unit_sold')
+                    ->label('Unit Sold')
+                    ->sortable(query: $this->aliasSort('unit_sold')),
                 TextColumn::make('revenue')
                     ->label('Revenue')
                     ->money('IDR')

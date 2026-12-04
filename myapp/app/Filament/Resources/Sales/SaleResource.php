@@ -15,6 +15,8 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use App\Filament\Resources\Sales\Pages\ViewSale;
+use App\Filament\Resources\Sales\RelationManagers\PaymentsRelationManager;
+
 
 class SaleResource extends Resource
 {
@@ -43,7 +45,7 @@ class SaleResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            PaymentsRelationManager::class,
         ];
     }
 
