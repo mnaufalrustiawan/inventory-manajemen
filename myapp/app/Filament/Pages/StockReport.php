@@ -54,6 +54,10 @@ class StockReport extends Page implements HasTable
                     ->label('Warehouse')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('quantity')
+                    ->label('Quantity')
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('updated_at')
                     ->label('Last Updated')
                     ->dateTime('d M Y, h:i A')
