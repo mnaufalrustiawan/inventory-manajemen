@@ -9,9 +9,11 @@ use App\Models\Sale;
 use App\Models\Stock;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use BezhanSalleh\FilamentShield\Traits\HasWidgetShield;
 
 class InventoryStatsOverview extends BaseWidget
 {
+    use HasWidgetShield;
     protected static ?int $sort = 1;
     protected function getStats(): array
     {

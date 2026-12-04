@@ -18,10 +18,15 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Facades\Excel;
 use UnitEnum;
+use BezhanSalleh\FilamentShield\Traits\HasPageShield;
+
 
 class PurchaseReport extends Page implements HasTable
 {
     use InteractsWithTable;
+
+    use HasPageShield;
+
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-chart-bar';
 

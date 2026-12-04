@@ -5,9 +5,11 @@ namespace App\Filament\Widgets;
 use App\Models\Product;
 use App\Models\SaleItem;
 use Filament\Widgets\ChartWidget;
+use BezhanSalleh\FilamentShield\Traits\HasWidgetShield;
 
 class TopSellingProductsChart extends ChartWidget
 {
+    use HasWidgetShield;
     protected ?string $heading = 'Top Selling Products Chart';
 
     protected static ?int $sort = 3;

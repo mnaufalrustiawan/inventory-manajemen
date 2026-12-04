@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Schemas;
 
 use App\Models\User;
+use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -37,7 +38,15 @@ class UserForm
                         ->minLength(8)
                         ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
                         ->dehydrated(fn (?string $state): bool => filled($state))
-                        ->helperText(fn (string $operation): ?string => $operation === 'edit' ? 'Leave blank to keep the current password' : null),
+                        ->helperText(fn (string $operation): ?string => $operation === 'edit' ? 'Leave blank to keep the current password' : null)
+                        ->columnSpanFull(),
+                    Select::make('roles')
+                        ->label('Roles')
+                        ->relationship('roles','name')
+                        ->multiple()
+                        ->preload()
+                        ->searchable()
+                        ->columnSpanFull(),
                 ])
                 ->columns(2),
             ]);

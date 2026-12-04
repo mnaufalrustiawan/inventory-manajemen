@@ -25,6 +25,10 @@ class UsersTable
                     ->sortable()
                     ->icon('heroicon-o-envelope')
                     ->copyable(),
+                
+                TextColumn::make('roles.name')
+                    ->label('Roles')
+                    ->badge(),
 
                 TextColumn::make('created_at')
                     ->label('Created At')
